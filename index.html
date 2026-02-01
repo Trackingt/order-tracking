@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seguimiento de Pedido Terra Supply </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="bg-slate-50 text-slate-800">
+    <!-- HEADER -->
+    <header class="bg-white border-b">
+      <div class="max-w-5xl mx-auto px-6 py-6 flex items-center gap-4">
+        <div class="w-14 h-14 rounded-xl bg-slate-100 flex items-center justify-center">
+          <span class="text-2xl">📦</span>
+        </div>
+        <div>
+          <h1 class="text-2xl font-semibold">Seguimiento de Pedido Terra supply</h1>
+          <p class="text-sm text-slate-500">
+            Consulta tu pedido con el número de pedido.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="max-w-5xl mx-auto px-4 py-8">
+      <!-- BUSCADOR -->
+      <section class="bg-white border rounded-2xl p-6 shadow-sm">
+        <label class="text-sm font-medium text-slate-700">
+          Enlace / Número de pedido
+        </label>
+
+        <div class="mt-2 flex gap-3">
+          <input
+            id="q"
+            class="flex-1 border rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-slate-200"
+            placeholder="Ej: 58432 o https://tracking.tudominio.com/?order=58432"
+          />
+          <button
+            id="btnSearch"
+            class="px-6 py-3 rounded-xl bg-slate-900 text-white font-semibold hover:bg-slate-800"
+          >
+            Buscar
+          </button>
+        </div>
+
+        <p class="mt-2 text-xs text-slate-500">
+          Tip: también puedes pegar un link con el parámetro
+          <span class="font-mono">order</span>.
+        </p>
+
+        <div id="msg" class="mt-2 text-sm"></div>
+      </section>
+
+      <!-- RESULTADO -->
+      <section id="result" class="mt-6 hidden">
+        <div class="bg-white border rounded-2xl p-6 shadow-sm">
+          <!-- INFO -->
+          <div class="flex flex-col md:flex-row gap-6">
+            <div class="flex-1">
+              <h2 class="text-xl font-semibold">
+                Pedido <span id="orderNumber">#—</span>
+              </h2>
+
+              <div class="mt-2 text-sm text-slate-600 space-y-1">
+                <div>
+                  <strong>Cliente:</strong>
+                  <span id="clientName">—</span>
+                </div>
+                <div>
+                  <strong>Fecha:</strong>
+                  <span id="createdAt">—</span>
+                </div>
+                <div>
+                  <strong>Entrega estimada:</strong>
+                  <span id="eta">—</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ESTADO -->
+            <div class="w-full md:w-80 bg-slate-50 border rounded-2xl p-4">
+              <div class="text-sm text-slate-600">Estado:</div>
+              <div id="statusLabel" class="text-lg font-semibold mt-1">—</div>
+              <div id="statusDesc" class="text-sm text-slate-500 mt-1">—</div>
+            </div>
+          </div>
+
+          <!-- PROGRESO -->
+          <div class="mt-8">
+            <div class="relative">
+              <div class="h-3 bg-slate-200 rounded-full"></div>
+
+              <div
+                id="progressBar"
+                class="absolute left-0 top-0 h-3 bg-green-500 rounded-full transition-all"
+                style="width: 0%"
+              ></div>
+
+              <div class="absolute -top-3 left-0 w-full flex justify-between">
+                <div
+                  id="dot0"
+                  class="w-7 h-7 rounded-full bg-slate-300 border-4 border-white flex items-center justify-center shadow-sm"
+                >
+                  ✓
+                </div>
+                <div
+                  id="dotMid"
+                  class="w-7 h-7 rounded-full bg-slate-300 border-4 border-white flex items-center justify-center shadow-sm"
+                >
+                  ⚙️
+                </div>
+              </div>
+            </div>
+
+            <!-- TARJETAS -->
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="border rounded-2xl p-4 flex items-center gap-3">
+                <div class="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center">
+                  📋
+                </div>
+                <div>
+                  <div class="font-semibold">Creado</div>
+                  <div class="text-sm text-slate-500">Orden recibida</div>
+                </div>
+              </div>
+
+              <div class="border rounded-2xl p-4 flex items-center gap-3">
+                <div class="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center">
+                  ⚙️
+                </div>
+                <div>
+                  <div class="font-semibold">Producción / Listo</div>
+                  <div class="text-sm text-slate-500">
+                    Fabricando y preparando tu pedido
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- SCRIPT -->
+    <script type="module" src="./src/js/client.js"></script>
+  </body>
+</html>
